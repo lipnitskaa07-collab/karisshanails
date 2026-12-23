@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KARISSHANAILS</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    color: #4A3F35;
+    background-color: #F5EFE6;
+    background-image: linear-gradient(rgba(248, 243, 236, 0.72), rgba(245, 237, 226, 0.82)), url('shelk.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    overflow-x: hidden;
+}
+.wrap {
+    width: 100%;
+    max-width: 450px;
+    padding: 35px 20px 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+    width: 100%;
+}
+.reveal.active { opacity: 1; transform: translateY(0); }
+header { text-align: center; margin-bottom: 24px; }
+h1 { font-size: 32px; font-weight: 600; letter-spacing: 3px; color: #3E332A; }
+.profile { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 32px; }
+.avatar {
+    width: 145px; height: 145px; border-radius: 50%; object-fit: cover;
+    border: 3px solid #DFD3C3; box-shadow: 0 8px 20px rgba(74, 63, 53, 0.12); margin-bottom: 14px;
+}
+.bio { font-size: 21px; line-height: 1.3; }
+.title { text-align: center; font-size: 26px; font-weight: 600; margin-bottom: 16px; color: #3E332A; }
+.title::after { content: ""; display: block; width: 45px; height: 1px; background: #BFA88E; margin: 6px auto 0; }
+.works { margin-bottom: 35px; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.gallery img {
+    width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.8); box-shadow: 0 6px 15px rgba(74, 63, 53, 0.08);
+}
+.prices { margin-bottom: 35px; }
+.card {
+    background: rgba(255, 252, 248, 0.78);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(214, 198, 180, 0.6);
+    border-radius: 20px; padding: 20px 18px; margin-bottom: 18px;
+    box-shadow: 0 6px 20px rgba(74, 63, 53, 0.05);
+}
+.cat {
+    font-size: 22px; font-weight: 600; color: #5C4938; margin-bottom: 14px;
+    text-align: center; border-bottom: 1px dashed #D8C7B4; padding-bottom: 6px;
+}
+.item { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.item:last-child { margin-bottom: 0; }
+.info { flex: 1; }
+.name { font-size: 19px; font-weight: 600; color: #3E332A; line-height: 1.2; }
+.desc { font-size: 16px; color: #6E5D4F; margin-top: 3px; line-height: 1.25; }
+.badge {
+    background: #EFE5D8; border: 1px solid #D5C2AC; color: #3E332A;
+    font-size: 17px; font-weight: 600; padding: 4px 11px; border-radius: 12px;
+    white-space: nowrap; box-shadow: 0 2px 5px rgba(74, 63, 53, 0.05);
+}
+.btn-box { text-align: center; margin-bottom: 35px; }
+.btn {
+    display: inline-block; width: 100%; padding: 16px 24px;
+    background: linear-gradient(135deg, #D8C3AC 0%, #C3A98E 100%);
+    color: #2F251D; text-decoration: none; font-size: 22px; font-weight: 600;
+    letter-spacing: 2px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 8px 20px rgba(166, 138, 108, 0.35); transition: transform 0.2s;
+}
+.btn:active { transform: scale(0.97); }
+footer { text-align: center; font-size: 15px; color: #7D6B5D; letter-spacing: 1px; margin-top: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <header class="reveal">
+        <h1>KARISSHANAILS</h1>
+    </header>
+
+    <section class="profile reveal">
+        <img src="ava.jpg" alt="Мастер Карина" class="avatar">
+        <p class="bio">Мастер — Карина.<br>Опыт более 7 лет.</p>
+    </section>
+
+    <section class="works reveal">
+        <h2 class="title">Работы</h2>
+        <div class="gallery">
+            <img src="photo1.jpg" alt="Работа 1">
+            <img src="photo2.jpg" alt="Работа 2">
+        </div>
+    </section>
+
+    <section class="prices">
+        <h2 class="title reveal">Прайс</h2>
+
+        <div class="card reveal">
+            <div class="cat">Маникюр</div>
+            <div class="item">
+                <div class="info">
+                    <div class="name">1. Базовый</div>
+                    <div class="desc">Маникюр + однотонное покрытие гель-лаком</div>
+                </div>
+                <span class="badge">65 BYN</span>
+            </div>
+            <div class="item">
+                <div class="info">
+                    <div class="name">2. Наращивание</div>
+                    <div class="desc">Маникюр + наращивание + однотонное покрытие</div>
+                </div>
+                <span class="badge">80 BYN</span>
+            </div>
+            <div class="item">
+                <div class="info">
+                    <div class="name">3. Обновление</div>
+                    <div class="desc">Маникюр + однотонное покрытие + снятие старого материала</div>
+                </div>
+                <span class="badge">80 BYN</span>
+            </div>
+            <div class="item">
+                <div class="info">
+                    <div class="name">4. Полное обновление</div>
+                    <div class="desc">Коррекция или наращивание + снятие + однотонное покрытие</div>
+                </div>
+                <span class="badge">85 BYN</span>
+            </div>
+        </div>
+
+        <div class="card reveal">
+            <div class="cat">Педикюр</div>
+            <div class="item">
+                <div class="info">
+                    <div class="name">1. Педикюр Basic</div>
+                    <div class="desc">Полная обработка + гель-лак</div>
+                </div>
+                <span class="badge">65 BYN</span>
+            </div>
+            <div class="item">
+                <div class="info">
+                    <div class="name">2. Педикюр Care</div>
+                    <div class="desc">Обработка трещин, натоптышей и других особенностей стоп + гель-лак</div>
+                </div>
+                <span class="badge">70 BYN</span>
+            </div>
+            <div class="item">
+                <div class="info">
+                    <div class="name">3. Педикюр Light</div>
+                    <div class="desc">Обработка пальчиков + гель-лак</div>
+                </div>
+                <span class="badge">55 BYN</span>
+            </div>
+        </div>
+
+        <div class="card reveal">
+            <div class="cat">Уход без покрытия</div>
+            <div class="item">
+                <div class="info"><div class="name">Маникюр без покрытия</div></div>
+                <span class="badge">40 BYN</span>
+            </div>
+            <div class="item">
+                <div class="info"><div class="name">Мужской маникюр</div></div>
+                <span class="badge">40 BYN</span>
+            </div>
+            <div class="item">
+                <div class="info"><div class="name">Педикюр без покрытия</div></div>
+                <span class="badge">50 BYN</span>
+            </div>
+            <div class="item">
+                <div class="info"><div class="name">Мужской педикюр</div></div>
+                <span class="badge">50 BYN</span>
+            </div>
+            <div class="item">
+                <div class="info"><div class="name">Педикюр Light без покрытия</div></div>
+                <span class="badge">40 BYN</span>
+            </div>
+        </div>
+
+        <div class="card reveal">
+            <div class="cat">Дополнительно</div>
+            <div class="item">
+                <div class="info"><div class="name">Снятие</div></div>
+                <span class="badge">15 BYN</span>
+            </div>
+            <div class="item">
+                <div class="info"><div class="name">Градиент</div></div>
+                <span class="badge">10 BYN</span>
+            </div>
+            <div class="item">
+                <div class="info"><div class="name">Дизайн (омбре, френч и т.д.)</div></div>
+                <span class="badge">5 BYN</span>
+            </div>
+            <div class="item">
+                <div class="info"><div class="name">Достраивание стенок (+клюющие)</div></div>
+                <span class="badge">5 BYN</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="btn-box reveal">
+        <a href="https://www.instagram.com/karisshanails?jplx=MXMyMDdwcTlsdzAzMQ==" class="btn">ЗАПИСЬ</a>
+    </div>
+
+    <footer>karisshanails</footer>
+
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const items = document.querySelectorAll(".reveal");
+    const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("active"); });
+    }, { threshold: 0.12 });
+    items.forEach(el => obs.observe(el));
+});
+</script>
+</body>
+</html>
